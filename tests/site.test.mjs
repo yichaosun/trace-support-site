@@ -5,14 +5,21 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const pages = ["index.html", "support/index.html", "privacy/index.html"];
+const pages = [
+  "index.html",
+  "support/index.html",
+  "privacy/index.html",
+  "en/index.html",
+  "en/support/index.html",
+  "en/privacy/index.html",
+];
 
 async function html(relativePath) {
   return readFile(path.join(root, relativePath), "utf8");
 }
 
-test("publishes all required App Store pages", async () => {
-  const [home, support, privacy] = await Promise.all(pages.map(html));
+test("publishes complete Chinese and English App Store pages", async () => {
+  const [home, support, privacy, enHome, enSupport, enPrivacy] = await Promise.all(pages.map(html));
 
   assert.match(home, /<title>Trace · 日迹<\/title>/);
   assert.match(home, /完全离线/);
@@ -20,6 +27,29 @@ test("publishes all required App Store pages", async () => {
   assert.match(support, /footing-cosmos\.5f@icloud\.com/);
   assert.match(privacy, /隐私政策/);
   assert.match(privacy, /developer-operated backend/);
+  assert.match(enHome, /Record what matters/);
+  assert.match(enSupport, /Technical Support/);
+  assert.match(enSupport, /footing-cosmos\.5f@icloud\.com/);
+  assert.match(enPrivacy, /What we do not collect/);
+  assert.match(enPrivacy, /Apple services/);
+});
+
+test("connects every localized page to its language counterpart", async () => {
+  const pairs = [
+    ["index.html", "en/index.html"],
+    ["support/index.html", "en/support/index.html"],
+    ["privacy/index.html", "en/privacy/index.html"],
+  ];
+
+  for (const [chinesePath, englishPath] of pairs) {
+    const [chinese, english] = await Promise.all([html(chinesePath), html(englishPath)]);
+    assert.match(chinese, /<html lang="zh-CN">/);
+    assert.match(english, /<html lang="en">/);
+    assert.match(chinese, /hreflang="en"/);
+    assert.match(english, /hreflang="zh-CN"/);
+    assert.match(chinese, /class="language-switch"/);
+    assert.match(english, /class="language-switch"/);
+  }
 });
 
 test("uses project-page-safe relative navigation", async () => {

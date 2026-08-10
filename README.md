@@ -4,9 +4,14 @@ Static marketing, support, and privacy pages for the fully offline iOS version o
 
 ## Pages
 
-- `/` — product overview
-- `/support/` — technical support and contact
-- `/privacy/` — privacy policy
+- `/` — Chinese product overview
+- `/support/` — Chinese technical support and contact
+- `/privacy/` — Chinese privacy policy
+- `/en/` — English product overview
+- `/en/support/` — English technical support and contact
+- `/en/privacy/` — English privacy policy
+
+Every page links to its matching Chinese or English version without JavaScript, cookies, or automatic redirects.
 
 ## Local preview
 
