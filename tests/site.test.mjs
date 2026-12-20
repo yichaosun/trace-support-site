@@ -26,12 +26,16 @@ test("publishes English by default and complete Chinese pages under zh", async (
   assert.match(support, /Technical Support/);
   assert.match(support, /footing-cosmos\.5f@icloud\.com/);
   assert.match(privacy, /What we do not collect/);
+  assert.match(privacy, /Calendar:/);
+  assert.match(privacy, /Clear Records and Media/);
   assert.match(privacy, /Apple services/);
   assert.match(zhHome, /<html lang="zh-CN">/);
   assert.match(zhHome, /完全离线/);
   assert.match(zhSupport, /技术支持/);
   assert.match(zhSupport, /footing-cosmos\.5f@icloud\.com/);
   assert.match(zhPrivacy, /隐私政策/);
+  assert.match(zhPrivacy, /日历：/);
+  assert.match(zhPrivacy, /清除记录与媒体/);
 });
 
 test("connects every localized page to its language counterpart", async () => {

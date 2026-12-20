@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trace · Logs, Goals &amp; Focus</title>
-  <meta name="description" content="Trace is a fully offline app for personal logs, goals, and focus.">
+  <title>Trace · Goals, Logs &amp; Focus</title>
+  <meta name="description" content="Trace is a fully offline personal app for targets, logs, structured metrics, focus sessions, and on-device statistics.">
   <link rel="canonical" href="https://yichaosun.github.io/trace-support-site/">
   <link rel="alternate" hreflang="zh-CN" href="https://yichaosun.github.io/trace-support-site/zh/">
   <link rel="alternate" hreflang="en" href="https://yichaosun.github.io/trace-support-site/">
@@ -12,21 +12,39 @@
   <link rel="icon" href="assets/trace-icon.png">
   <link rel="apple-touch-icon" href="assets/trace-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Trace · Logs, Goals &amp; Focus">
-  <meta property="og:description" content="Logs, goals, and focus — fully offline.">
+  <meta property="og:title" content="Trace · Goals, Logs &amp; Focus">
+  <meta property="og:description" content="Targets, logs, focus, and on-device statistics — 100% offline.">
   <meta property="og:url" content="https://yichaosun.github.io/trace-support-site/">
   <meta property="og:image" content="https://yichaosun.github.io/trace-support-site/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to main content</a>
+
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="./" aria-label="Trace home"><img src="assets/trace-icon.png" alt=""><span>Trace <small>日迹</small></span></a>
+      <a class="brand" href="./" aria-label="Trace home">
+        <img src="assets/trace-icon.png" alt="">
+        <span>Trace <small>日迹</small></span>
+      </a>
       <div class="header-actions">
-        <nav aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="support/">Support</a><a href="privacy/">Privacy</a></nav>
-        <div class="language-switch" aria-label="Language"><a href="zh/" lang="zh-CN">中文</a><a href="./" lang="en" aria-current="true">EN</a></div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="./" aria-current="page">Home</a>
+          <a href="support/">Support</a>
+          <a href="privacy/">Privacy</a>
+        </nav>
+        <div class="header-controls">
+          <div class="language-switch" aria-label="Language">
+            <a href="zh/" lang="zh-CN">中文</a>
+            <a href="./" lang="en" aria-current="true">EN</a>
+          </div>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -34,35 +52,261 @@
   <main id="content">
     <section class="hero shell">
       <div class="hero-copy">
-        <p class="eyebrow">TRACE · 日迹</p>
+        <p class="eyebrow eyebrow-badge"><span class="status-dot" aria-hidden="true"></span>100% Offline · iPhone &amp; iPad</p>
         <h1>Record what matters.<span>Give your time direction.</span></h1>
-        <p class="lead">Trace brings logs, goals, and focus into one calm space. No account is required. The current version works entirely offline, and your data stays on your device.</p>
-        <p class="lead-en">Private, focused, and designed for the moments that shape your day.</p>
-        <div class="actions"><a class="primary-action" href="support/">Get support</a><a class="text-action" href="privacy/">Read the privacy policy →</a></div>
+        <p class="lead">Trace brings Targets, Logs, structured Metrics, and Focus sessions into one calm space. No account required — your records stay private on your device.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="support/">Get Support</a>
+          <a class="btn btn-secondary" href="privacy/">Privacy Policy</a>
+          <a class="btn btn-ghost" href="#features">Explore features ↓</a>
+        </div>
+        <ul class="trust-strip" aria-label="Core privacy guarantees">
+          <li>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+            No account needed
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+            No developer cloud
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+            Zero ads or tracking
+          </li>
+        </ul>
       </div>
-      <div class="hero-art" aria-label="Trace app icon">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="icon-frame"><img src="assets/trace-icon.png" alt="Trace"></div>
-        <div class="privacy-chip"><span class="status-dot"></span>Fully offline</div>
+
+      <div class="hero-stage" aria-label="Trace interface preview">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="floating-badge floating-badge-top">
+          <span class="status-dot" aria-hidden="true"></span>
+          On-device only
+        </div>
+
+        <div class="device-preview">
+          <div class="preview-header">
+            <div class="preview-brand">
+              <img src="assets/trace-icon.png" alt="Trace app icon">
+              <div>
+                <strong>Today</strong>
+                <span>Calm daily rhythm</span>
+              </div>
+            </div>
+            <span class="preview-pill">Offline</span>
+          </div>
+
+          <div class="preview-list">
+            <div class="preview-row">
+              <div class="preview-row-left">
+                <span class="preview-icon is-done" aria-hidden="true">✓</span>
+                <div>
+                  <span class="preview-row-title">Morning Reading</span>
+                  <span class="preview-row-meta">Target · 30 min · 5/7 this week</span>
+                </div>
+              </div>
+              <span class="preview-dots" aria-hidden="true">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+              </span>
+            </div>
+
+            <div class="preview-row">
+              <div class="preview-row-left">
+                <span class="preview-icon is-target" aria-hidden="true">●</span>
+                <div>
+                  <span class="preview-row-title">Strength Training</span>
+                  <span class="preview-row-meta">Target · 3× weekly · Metric: Volume</span>
+                </div>
+              </div>
+              <span class="preview-metric">2 / 3</span>
+            </div>
+
+            <div class="preview-row">
+              <div class="preview-row-left">
+                <span class="preview-icon is-log" aria-hidden="true">✦</span>
+                <div>
+                  <span class="preview-row-title">Espresso &amp; Notes</span>
+                  <span class="preview-row-meta">Log · Low-pressure count</span>
+                </div>
+              </div>
+              <span class="preview-metric">2 cups</span>
+            </div>
+          </div>
+
+          <div class="preview-footer-glass">
+            <span>Focus · Rain Ambience</span>
+            <strong>25:00</strong>
+          </div>
+        </div>
+
+        <div class="floating-badge floating-badge-bottom">
+          Widgets · Calendar Mirror · JSON Backup
+        </div>
       </div>
     </section>
 
-    <section class="feature-section shell" aria-labelledby="features-title">
-      <div class="section-heading"><div><p class="eyebrow">ONE QUIET PLACE</p><h2 id="features-title">Today’s actions, your lasting trace</h2></div><p>Simple enough for today. Meaningful enough for the long run.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card"><span class="feature-number">01</span><h3>Capture the day</h3><p class="feature-english">Log what matters</p><p>Use Log to preserve actions and moments, so the days worth remembering stay clear.</p></article>
-        <article class="feature-card"><span class="feature-number">02</span><h3>Move goals forward</h3><p class="feature-english">Turn direction into progress</p><p>Use Target to define where you are going and connect long-term goals with what you do today.</p></article>
-        <article class="feature-card"><span class="feature-number">03</span><h3>Focus intentionally</h3><p class="feature-english">Understand your time</p><p>Use focus sessions and on-device statistics to see where your attention truly goes.</p></article>
+    <section id="features" class="section shell" aria-labelledby="features-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ONE QUIET SPACE</p>
+          <h2 id="features-title">Today’s actions, your lasting trace</h2>
+        </div>
+        <p>Simple enough for a quick daily check-in. Structured enough to reveal your long-term rhythm.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card span-3">
+          <div>
+            <div class="bento-top">
+              <span class="bento-index">01</span>
+              <span class="bento-tag">Targets</span>
+            </div>
+            <h3>Move goals forward</h3>
+            <p>Create Targets with recurring schedules, daily or weekly goals, and clear completion rates. Earn non-monetary XP as you stay consistent.</p>
+          </div>
+          <div class="mini-visual" aria-hidden="true">
+            <div class="mini-chips">
+              <span>Daily &amp; weekly schedules</span>
+              <span>Streaks &amp; completion rate</span>
+              <span>Quick check-in</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card span-3">
+          <div>
+            <div class="bento-top">
+              <span class="bento-index">02</span>
+              <span class="bento-tag">Logs &amp; Metrics</span>
+            </div>
+            <h3>Record without pressure</h3>
+            <p>Use Logs for moments that don’t need pass-or-fail judgment. Attach structured custom Metrics — numbers, text, or durations — with historical snapshots preserved.</p>
+          </div>
+          <div class="mini-visual" aria-hidden="true">
+            <div class="mini-chips">
+              <span>Number metrics</span>
+              <span>Duration &amp; text</span>
+              <span>Categories &amp; tags</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div>
+            <div class="bento-top">
+              <span class="bento-index">03</span>
+              <span class="bento-tag">Focus</span>
+            </div>
+            <h3>Focus intentionally</h3>
+            <p>Run Stopwatch, Countdown, or Pomodoro sessions linked to any Target or Log — or standalone — accompanied by bundled offline ambient soundscapes.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div>
+            <div class="bento-top">
+              <span class="bento-index">04</span>
+              <span class="bento-tag">Activity</span>
+            </div>
+            <h3>Unified fact timeline</h3>
+            <p>See Check-ins, Logs, Journals with local photos, and completed Focus sessions in one chronological stream, filterable by category or tag.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div>
+            <div class="bento-top">
+              <span class="bento-index">05</span>
+              <span class="bento-tag">Statistics</span>
+            </div>
+            <h3>On-device insights</h3>
+            <p>Explore trends across Targets, Logs, Focus time, and custom Metric insights — all calculated locally on your iPhone or iPad.</p>
+          </div>
+          <div class="mini-visual" aria-hidden="true">
+            <div class="mini-bars">
+              <span style="height: 36%"></span>
+              <span style="height: 58%"></span>
+              <span style="height: 44%"></span>
+              <span class="active" style="height: 86%"></span>
+              <span style="height: 64%"></span>
+              <span class="active" style="height: 94%"></span>
+              <span style="height: 72%"></span>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="offline-section shell">
-      <div class="offline-mark" aria-hidden="true">✓</div>
-      <div><p class="eyebrow">PRIVATE BY DESIGN</p><h2>No account. No cloud. No tracking.</h2><p>The current iOS version of Trace does not connect to a developer-operated server. Logs, goals, focus data, and local media stay on your device unless you explicitly export a backup.</p></div>
-      <p class="offline-en">Your data stays with you.</p>
+    <section class="section shell" aria-labelledby="ecosystem-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">BUILT FOR IOS &amp; IPADOS</p>
+          <h2 id="ecosystem-title">Thoughtful system integration</h2>
+        </div>
+        <p>Works naturally with your device while keeping you in complete control of your data.</p>
+      </div>
+
+      <div class="ecosystem-grid">
+        <article class="ecosystem-card">
+          <div class="ecosystem-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          </div>
+          <h3>Home Screen Widgets</h3>
+          <p>Keep your daily Targets and progress visible at a glance. Widgets share display data locally through an Apple App Group on the same device.</p>
+        </article>
+
+        <article class="ecosystem-card">
+          <div class="ecosystem-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <h3>System Calendar Mirror</h3>
+          <p>Optionally mirror completed activities and Focus sessions to a writable calendar you choose. Journal text and photos never leave Trace.</p>
+        </article>
+
+        <article class="ecosystem-card">
+          <div class="ecosystem-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <h3>Portable JSON Backups</h3>
+          <p>Export a complete JSON backup anytime via the system share sheet and store it wherever you trust. Restore directly via the system file picker.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell">
+      <div class="offline-banner">
+        <div class="offline-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div>
+          <p class="eyebrow">PRIVATE BY DESIGN</p>
+          <h2>No account. No cloud. No tracking.</h2>
+          <p>The current iOS version of Trace does not connect to a developer-operated server. Targets, logs, focus data, and local media stay on your device unless you explicitly export a backup or mirror an activity to your system calendar.</p>
+        </div>
+        <a class="btn btn-banner" href="privacy/">Read Privacy Policy →</a>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-inner"><div><strong>Trace · 日迹</strong><p>Keep a meaningful record of every day.</p></div><div class="footer-links"><a href="support/">Support</a><a href="privacy/">Privacy Policy</a></div><p class="copyright">© 2026 Trace. All rights reserved.</p></div></footer>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <img src="assets/trace-icon.png" alt="">
+        <div>
+          <strong>Trace · 日迹</strong>
+          <p>Keep a meaningful record of every day.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="support/">Support</a>
+        <a href="privacy/">Privacy Policy</a>
+        <a href="zh/" lang="zh-CN">中文</a>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Trace. All rights reserved.</p>
+        <p>Support: <a href="mailto:footing-cosmos.5f@icloud.com">footing-cosmos.5f@icloud.com</a></p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Support · Trace</title>
-  <meta name="description" content="Help with Trace local data, backups, widgets, permissions, and contact information.">
+  <meta name="description" content="Technical support for Trace: local data, JSON backups, Home Screen widgets, system calendar mirroring, permissions, and contact information.">
   <link rel="canonical" href="https://yichaosun.github.io/trace-support-site/support/">
   <link rel="alternate" hreflang="zh-CN" href="https://yichaosun.github.io/trace-support-site/zh/support/">
   <link rel="alternate" hreflang="en" href="https://yichaosun.github.io/trace-support-site/support/">
@@ -12,31 +12,181 @@
   <link rel="icon" href="../assets/trace-icon.png">
   <link rel="apple-touch-icon" href="../assets/trace-icon.png">
   <meta property="og:title" content="Support · Trace">
-  <meta property="og:description" content="Help with local data, backups, widgets, and permissions.">
+  <meta property="og:description" content="Help with local data, JSON backups, widgets, calendar mirroring, and permissions.">
   <meta property="og:image" content="https://yichaosun.github.io/trace-support-site/assets/og.png">
   <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to main content</a>
-  <header class="site-header"><div class="shell header-inner">
-    <a class="brand" href="../" aria-label="Trace home"><img src="../assets/trace-icon.png" alt=""><span>Trace <small>日迹</small></span></a>
-    <div class="header-actions"><nav aria-label="Main navigation"><a href="../">Home</a><a href="./" aria-current="page">Support</a><a href="../privacy/">Privacy</a></nav><div class="language-switch" aria-label="Language"><a href="../zh/support/" lang="zh-CN">中文</a><a href="./" lang="en" aria-current="true">EN</a></div></div>
-  </div></header>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../" aria-label="Trace home">
+        <img src="../assets/trace-icon.png" alt="">
+        <span>Trace <small>日迹</small></span>
+      </a>
+      <div class="header-actions">
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../">Home</a>
+          <a href="./" aria-current="page">Support</a>
+          <a href="../privacy/">Privacy</a>
+        </nav>
+        <div class="header-controls">
+          <div class="language-switch" aria-label="Language">
+            <a href="../zh/support/" lang="zh-CN">中文</a>
+            <a href="./" lang="en" aria-current="true">EN</a>
+          </div>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
 
   <main id="content" class="document-main">
-    <section class="document-hero shell"><p class="eyebrow">SUPPORT</p><h1>Technical Support</h1><p>Answers about local data, backups, widgets, and permissions.</p><p class="document-en">Trace is fully offline and does not provide account-based recovery.</p></section>
+    <section class="document-hero shell">
+      <p class="eyebrow">SUPPORT</p>
+      <h1>Technical Support</h1>
+      <p class="doc-lead">Answers about local storage, JSON backups, Home Screen widgets, system calendar mirroring, Focus, and permissions.</p>
+      <p class="doc-meta">Trace is fully offline and does not provide account-based cloud recovery.</p>
+    </section>
+
     <section class="document-grid shell">
-      <div class="document-content">
-        <article class="faq"><span>01</span><div><h2>Does Trace upload my data?</h2><p>No. The current iOS version works entirely offline, does not connect to a developer-operated server, and does not provide accounts or cloud sync.</p></div></article>
-        <article class="faq"><span>02</span><div><h2>How do backup and restore work?</h2><p>Export a backup from Trace settings and save it in a location you trust. To restore, select the backup yourself using the system file picker.</p></div></article>
-        <article class="faq"><span>03</span><div><h2>Can I recover data after deleting the app?</h2><p>Uninstalling the app deletes data in its local container. Export a backup before deleting Trace or changing devices. Without a backup, the developer cannot recover your local data from a server.</p></div></article>
-        <article class="faq"><span>04</span><div><h2>What if a widget does not refresh?</h2><p>Open Trace and make one data change, then return to the Home Screen. If the widget still does not update, remove it and add it again.</p></div></article>
-        <article class="faq"><span>05</span><div><h2>Why does Trace request camera, photo, or notification access?</h2><p>Trace requests the relevant permission only when you add a local image, take a photo, or create a reminder. Declining a permission does not affect core features that do not require it.</p></div></article>
+      <div class="faq-list" aria-label="Frequently asked questions">
+        <details class="faq-item" open>
+          <summary>
+            <span class="faq-num">01</span>
+            <span>Does Trace upload my data or require an account?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+          </summary>
+          <div class="faq-body">
+            <p>No. The current iOS version works entirely offline, does not connect to a developer-operated server, and does not provide accounts or cloud sync. All Targets, Logs, Metrics, Focus sessions, and local media stay on your device.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>
+            <span class="faq-num">02</span>
+            <span>How do JSON backup and restore work?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+          </summary>
+          <div class="faq-body">
+            <p>Open <strong>Me → Settings → Data &amp; Backup</strong> to export a full JSON backup via the system share sheet and save it in a location you trust (such as iCloud Drive or Files).</p>
+            <p>To restore, choose <strong>Import Data</strong> and pick your backup file through the system file picker. If a backup file is incomplete or invalid, Trace keeps your current data untouched.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-num">03</span>
+            <span>Can I recover data after clearing records or deleting the app?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+          </summary>
+          <div class="faq-body">
+            <p>Using <strong>Clear Records and Media</strong> removes local database records and locally stored user images inside Trace, without deleting backup files you already exported. Uninstalling Trace removes remaining data in the app container.</p>
+            <p>Always export a backup before deleting Trace or switching devices. Without a backup, the developer cannot recover your local data from a server.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-num">04</span>
+            <span>How does System Calendar mirroring work?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+          </summary>
+          <div class="faq-body">
+            <p>Completed Activity entries and Focus sessions can optionally be mirrored one-way to a writable system calendar you select. Trace remains the source of truth: editing or deleting a linked record updates or removes its mirrored event, while changes made in Apple Calendar are not imported back.</p>
+            <p>Journal body text and photos are never written to your system calendar.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-num">05</span>
+            <span>What if a Home Screen widget does not refresh?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+          </summary>
+          <div class="faq-body">
+            <p>Open Trace and make one data update (or return from Today), then go back to your Home Screen. iOS controls widget refresh budgets; if a widget remains stale after an update, remove the widget and add it again.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-num">06</span>
+            <span>Why does Trace request Camera, Photos, Notifications, or Calendar access?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+          </summary>
+          <div class="faq-body">
+            <p>Trace requests each permission only when you use the related feature: Camera or Photos for avatars, covers, or record images; Notifications for local reminders and Focus completion alerts; Calendar only when you explicitly mirror historical activities. Declining any permission never blocks core offline tracking.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-num">07</span>
+            <span>Do Focus ambient sounds require an internet connection?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+          </summary>
+          <div class="faq-body">
+            <p>No. All Focus ambient soundscapes are bundled directly inside the app and play locally without network access.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-num">08</span>
+            <span>What is the difference between a Target and a Log?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+          </summary>
+          <div class="faq-body">
+            <p><strong>Targets</strong> have recurring schedules and daily or weekly goals, tracking completion rate, streaks, and growth XP. <strong>Logs</strong> have no daily target or pass/fail judgment — they are designed for low-pressure tracking of counts, quantities, and structured Metrics.</p>
+          </div>
+        </details>
       </div>
-      <aside class="contact-card"><p class="eyebrow">CONTACT</p><h2>Still need help?</h2><p>Include your device model, iOS version, Trace version, and the steps needed to reproduce the issue.</p><a class="email-link" href="mailto:footing-cosmos.5f@icloud.com">footing-cosmos.5f@icloud.com</a><p class="contact-en">We usually reply in Chinese or English.</p><a href="../privacy/">View the privacy policy →</a></aside>
+
+      <aside class="contact-card">
+        <p class="eyebrow">CONTACT</p>
+        <h2>Still need help?</h2>
+        <p>Send us an email and we’ll be glad to help. To speed up troubleshooting, please include:</p>
+        <ul class="contact-checklist">
+          <li>Device model &amp; iOS / iPadOS version</li>
+          <li>Trace app version (Me → Settings)</li>
+          <li>Steps to reproduce the issue</li>
+        </ul>
+        <div class="contact-actions">
+          <a class="email-link" href="mailto:footing-cosmos.5f@icloud.com">footing-cosmos.5f@icloud.com</a>
+          <button class="copy-email-btn" type="button" data-copy-email="footing-cosmos.5f@icloud.com" data-copied-label="Copied to clipboard">Copy email address</button>
+        </div>
+        <p class="contact-note">We reply in English or Chinese.</p>
+        <a class="inline-link" href="../privacy/">View the Privacy Policy →</a>
+      </aside>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-inner"><div><strong>Trace · 日迹</strong><p>Keep a meaningful record of every day.</p></div><div class="footer-links"><a href="./">Support</a><a href="../privacy/">Privacy Policy</a></div><p class="copyright">© 2026 Trace. All rights reserved.</p></div></footer>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <img src="../assets/trace-icon.png" alt="">
+        <div>
+          <strong>Trace · 日迹</strong>
+          <p>Keep a meaningful record of every day.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="./">Support</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../zh/support/" lang="zh-CN">中文</a>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Trace. All rights reserved.</p>
+        <p>Support: <a href="mailto:footing-cosmos.5f@icloud.com">footing-cosmos.5f@icloud.com</a></p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

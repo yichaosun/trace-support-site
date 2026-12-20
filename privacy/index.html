@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy · Trace</title>
-  <meta name="description" content="Privacy policy for the fully offline iOS version of Trace.">
+  <meta name="description" content="Privacy policy for the fully offline iOS version of Trace: on-device storage, permissions, backups, and data deletion.">
   <link rel="canonical" href="https://yichaosun.github.io/trace-support-site/privacy/">
   <link rel="alternate" hreflang="zh-CN" href="https://yichaosun.github.io/trace-support-site/zh/privacy/">
   <link rel="alternate" hreflang="en" href="https://yichaosun.github.io/trace-support-site/privacy/">
@@ -15,27 +15,164 @@
   <meta property="og:description" content="Privacy policy for the fully offline iOS version of Trace.">
   <meta property="og:image" content="https://yichaosun.github.io/trace-support-site/assets/og.png">
   <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to main content</a>
-  <header class="site-header"><div class="shell header-inner">
-    <a class="brand" href="../" aria-label="Trace home"><img src="../assets/trace-icon.png" alt=""><span>Trace <small>日迹</small></span></a>
-    <div class="header-actions"><nav aria-label="Main navigation"><a href="../">Home</a><a href="../support/">Support</a><a href="./" aria-current="page">Privacy</a></nav><div class="language-switch" aria-label="Language"><a href="../zh/privacy/" lang="zh-CN">中文</a><a href="./" lang="en" aria-current="true">EN</a></div></div>
-  </div></header>
 
-  <main id="content" class="document-main privacy-page">
-    <section class="document-hero shell"><p class="eyebrow">PRIVACY POLICY</p><h1>Privacy Policy</h1><p>The current iOS version of Trace is designed to be local-first and fully offline.</p><p class="document-en">Effective date · August 10, 2026</p></section>
-    <article class="policy shell">
-      <section><span class="policy-index">01</span><div><h2>What we do not collect</h2><p>Trace does not require an account, connect to a developer-operated server, include advertising or cross-app tracking, or allow the developer to collect your personal information, usage activity, location, or device identifiers through the app.</p></div></section>
-      <section><span class="policy-index">02</span><div><h2>Data stored on your device</h2><p>Logs, Targets, focus records, categories, notes, reminder settings, and local media you create are stored in the app container. The main app and its widgets use an Apple App Group only to share the local display data required on the same device.</p></div></section>
-      <section><span class="policy-index">03</span><div><h2>How permissions are used</h2><ul><li><strong>Camera:</strong> used only when you choose to take and add a photo.</li><li><strong>Photos:</strong> used only when you select an image through the system photo picker.</li><li><strong>Notifications:</strong> used only for local reminders and focus status notifications you create.</li><li><strong>Files:</strong> accessed through the system picker only when you import or export a backup.</li></ul><p>You can change permissions at any time in iOS Settings. Features that require a denied permission will remain unavailable.</p></div></section>
-      <section><span class="policy-index">04</span><div><h2>Backups, exports, and sharing</h2><p>Content is handed to a system location or third-party app only when you explicitly choose to export, back up, or share it. Trace does not control how those external locations or apps process data; review their privacy policies when appropriate.</p></div></section>
-      <section><span class="policy-index">05</span><div><h2>Data retention and deletion</h2><p>Local data remains until you delete content in Trace or uninstall the app. Uninstalling generally deletes the app container. Export a backup before deleting Trace or changing devices if you want to preserve your records.</p></div></section>
-      <section><span class="policy-index">06</span><div><h2>Apple services</h2><p>The App Store, TestFlight, and iOS system services may process diagnostic, purchase, or distribution information under Apple’s own terms. Apple controls that processing; it is not data uploaded by Trace to a developer-operated server.</p></div></section>
-      <section><span class="policy-index">07</span><div><h2>Policy updates and contact</h2><p>If a future version adds networking, accounts, cloud sync, analytics, or other data processing, this policy will be updated before that version is released.</p><p>For privacy questions, contact <a href="mailto:footing-cosmos.5f@icloud.com">footing-cosmos.5f@icloud.com</a>.</p></div></section>
-    </article>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../" aria-label="Trace home">
+        <img src="../assets/trace-icon.png" alt="">
+        <span>Trace <small>日迹</small></span>
+      </a>
+      <div class="header-actions">
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../">Home</a>
+          <a href="../support/">Support</a>
+          <a href="./" aria-current="page">Privacy</a>
+        </nav>
+        <div class="header-controls">
+          <div class="language-switch" aria-label="Language">
+            <a href="../zh/privacy/" lang="zh-CN">中文</a>
+            <a href="./" lang="en" aria-current="true">EN</a>
+          </div>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="document-main">
+    <section class="document-hero shell">
+      <p class="eyebrow">PRIVACY POLICY</p>
+      <h1>Privacy Policy</h1>
+      <p class="doc-lead">The current iOS version of Trace is designed to be local-first and fully offline. Your targets, records, focus data, and preferences are created and managed solely on your device.</p>
+      <p class="doc-meta">Effective August 10, 2026 · Updated December 2026</p>
+
+      <div class="summary-strip" aria-label="Privacy at a glance">
+        <div class="summary-tile">
+          <strong>Data Not Collected</strong>
+          <span>No developer backend, analytics SDK, or user accounts.</span>
+        </div>
+        <div class="summary-tile">
+          <strong>No Tracking</strong>
+          <span>Zero advertising or cross-app tracking identifiers.</span>
+        </div>
+        <div class="summary-tile">
+          <strong>On-Device Storage</strong>
+          <span>Stored in your app container &amp; local App Group for widgets.</span>
+        </div>
+        <div class="summary-tile">
+          <strong>You Own Exports</strong>
+          <span>Data leaves only when you explicitly export or mirror it.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="policy-layout shell">
+      <nav class="policy-toc" aria-label="Policy sections">
+        <p class="policy-toc-title">On this page</p>
+        <a href="#no-collection">01 · What we do not collect</a>
+        <a href="#local-data">02 · On-device storage</a>
+        <a href="#permissions">03 · Permissions</a>
+        <a href="#backups">04 · Backups &amp; exports</a>
+        <a href="#retention">05 · Retention &amp; deletion</a>
+        <a href="#apple-services">06 · Apple services</a>
+        <a href="#updates">07 · Updates &amp; contact</a>
+      </nav>
+
+      <article class="policy-sections">
+        <section id="no-collection" class="policy-card">
+          <span class="policy-index">01</span>
+          <div>
+            <h2>What we do not collect</h2>
+            <p>Trace does not require an account, connect to a developer-operated server, include advertising or cross-app tracking, or allow the developer to collect your personal information, usage activity, location, or device identifiers through the app.</p>
+          </div>
+        </section>
+
+        <section id="local-data" class="policy-card">
+          <span class="policy-index">02</span>
+          <div>
+            <h2>Data stored on your device</h2>
+            <p>Targets, Logs, structured Metrics, Focus records, categories, tags, notes, reminder settings, and local media you create are stored in the app’s local container. The main app and its Home Screen widgets use an Apple App Group only to share the local display data required on the same device.</p>
+          </div>
+        </section>
+
+        <section id="permissions" class="policy-card">
+          <span class="policy-index">03</span>
+          <div>
+            <h2>How permissions are used</h2>
+            <ul>
+              <li><strong>Camera &amp; Photos:</strong> accessed only when you choose to take a photo or pick an image for an avatar, cover, wish, or record.</li>
+              <li><strong>Notifications:</strong> used only for local reminders you enable and Focus completion alerts.</li>
+              <li><strong>Calendar:</strong> requested only when you explicitly mirror historical activities, so Trace can select a writable calendar and update or remove its mirrored event. Journal text and images are never written to calendars.</li>
+              <li><strong>Files:</strong> accessed through the system file picker only when you import a JSON backup; export uses the system share sheet.</li>
+            </ul>
+            <p>The app does not upload any of this content. You can change permissions at any time in iOS Settings; features that depend on a declined permission remain unavailable without affecting core offline recording.</p>
+          </div>
+        </section>
+
+        <section id="backups" class="policy-card">
+          <span class="policy-index">04</span>
+          <div>
+            <h2>Backups, exports, and sharing</h2>
+            <p>Content is handed to a system location or third-party app only when you explicitly choose to export a JSON backup or share content. Trace does not control how those external locations or apps process data; review their privacy policies when appropriate.</p>
+          </div>
+        </section>
+
+        <section id="retention" class="policy-card">
+          <span class="policy-index">05</span>
+          <div>
+            <h2>Data retention and deletion</h2>
+            <p>Local data remains on your device until you delete items, use <strong>Clear Records and Media</strong> in Settings, or uninstall Trace. Clearing records and media empties the local app database and deletes locally stored user images without deleting backups you previously exported.</p>
+            <p>Uninstalling the app generally removes remaining data in its local container. Export a backup before deleting Trace or switching devices if you want to preserve your records.</p>
+          </div>
+        </section>
+
+        <section id="apple-services" class="policy-card">
+          <span class="policy-index">06</span>
+          <div>
+            <h2>Apple services</h2>
+            <p>The App Store, TestFlight, and iOS system services may process diagnostic, purchase, or distribution information under Apple’s own terms. Apple controls that processing; it is not data uploaded by Trace to a developer-operated server.</p>
+          </div>
+        </section>
+
+        <section id="updates" class="policy-card">
+          <span class="policy-index">07</span>
+          <div>
+            <h2>Policy updates and contact</h2>
+            <p>If a future version adds networking, accounts, cloud sync, analytics, or other data processing, this policy will be updated before that version is released.</p>
+            <p>For privacy questions, contact <a href="mailto:footing-cosmos.5f@icloud.com">footing-cosmos.5f@icloud.com</a> or visit our <a href="../support/">Support page</a>.</p>
+          </div>
+        </section>
+      </article>
+    </div>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-inner"><div><strong>Trace · 日迹</strong><p>Keep a meaningful record of every day.</p></div><div class="footer-links"><a href="../support/">Support</a><a href="./">Privacy Policy</a></div><p class="copyright">© 2026 Trace. All rights reserved.</p></div></footer>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <img src="../assets/trace-icon.png" alt="">
+        <div>
+          <strong>Trace · 日迹</strong>
+          <p>Keep a meaningful record of every day.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../support/">Support</a>
+        <a href="./">Privacy Policy</a>
+        <a href="../zh/privacy/" lang="zh-CN">中文</a>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Trace. All rights reserved.</p>
+        <p>Support: <a href="mailto:footing-cosmos.5f@icloud.com">footing-cosmos.5f@icloud.com</a></p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
